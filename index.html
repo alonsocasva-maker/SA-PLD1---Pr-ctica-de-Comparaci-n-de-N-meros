@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA-PLD1</title>
+</head>
+
+<body>
+    <script>
+        const num1 = parseFloat(prompt("Ingresa el primer número:"));
+        const num2 = parseFloat(prompt("Ingresa el segundo número:"));
+        const num3 = parseFloat(prompt("Ingresa el tercer número:"));
+        if (num1 === num2 && num2 === num3) {
+            console.log("Los números son iguales.");
+            document.body.innerHTML += "<p>Los números son iguales.</p>";
+        } else {
+            const numeros = [num1, num2, num3];
+            const mayorAMenor = [...numeros].sort((a, b) => b - a);
+            const menorAMayor = [...numeros].sort((a, b) => a - b);
+
+            console.log(mayorAMenor.join(", "));
+            console.log(menorAMayor.join(", "));
+
+            document.body.innerHTML += `<p>Mayor a menor: ${mayorAMenor.join(", ")}</p>`;
+            document.body.innerHTML += `<p>Menor a mayor: ${menorAMayor.join(", ")}</p>`;
+        }
+    </script>
+</body>
+
+</html>
